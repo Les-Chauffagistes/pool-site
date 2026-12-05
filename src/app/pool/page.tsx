@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/seo";
 import Hero from "@/app/pool/components/Hero";
 import Stats from "./components/Stats";
 import QuickStart from "@/app/pool/components/QuickStart";
@@ -10,6 +11,8 @@ import NoisyBackground from "../components/NoisyBackground";
 import CurrentMonthRewardBanner from "./components/CurrentMonthRewardBanner";
 
 import styles from "./pool.module.css";
+
+export const metadata = pageMetadata("/pool");
 
 export default function Home() {
   return (

@@ -1,14 +1,15 @@
-"use client";
-
+import { pageMetadata } from "@/app/seo";
 import NoisyBackground from "../components/NoisyBackground";
 import Code from "../../../components/Code";
 import NavigationBar from "../components/NavigationBar";
 import { COMMUNITY_POOL_ADDRESS, HEATBOARD_URL } from "@/app/constants/columns";
 import Link from "next/link";
 
-export default function Solo() {
+export const metadata = pageMetadata("/pool/modes/pool");
+
+export default function Pool() {
     return (
-        <>
+        <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             <NavigationBar name="Minage en pool"/>
             <NoisyBackground style={{ flex: 1, minHeight: "600px" }} grainIntensity={45} blob1Color="rgba(213, 178, 61, 1)" blob2Color="rgba(207, 110, 61, 1)" blob3Color="rgba(189, 112, 18, 1)" backgroundColor="rgba(52, 37, 26, 1)">
                 <div style={{
@@ -43,6 +44,6 @@ export default function Solo() {
                     </div>
                 </div>
             </NoisyBackground>
-        </>
+        </main>
     )
 }

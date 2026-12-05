@@ -1,12 +1,6 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { pages, siteUrl } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://chauffagistes-btc.fr";
-
-  return [
-    { url: base, priority: 1 },
-    { url: `${base}/pool`, priority: 0.8 },
-    { url: `${base}/pool/stats`, priority: 0.7 },
-    { url: `${base}/pool/modes`, priority: 0.7 },
-  ];
+  return Object.keys(pages).map((path) => ({ url: new URL(path, siteUrl).href }));
 }

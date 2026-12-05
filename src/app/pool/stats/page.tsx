@@ -84,7 +84,7 @@ export default function StatsPage() {
                 {/* Section 1 — Pool Overview */}
                 <section style={{paddingTop: 90}}>
                     <div className={styles.container}>
-                        <h2>Vue d&apos;ensemble</h2>
+                        <h1>Statistiques de la pool Bitcoin</h1>
                         <div className={styles.grid + " " + styles.grid4} style={{ marginTop: 24 }}>
                             <Card
                                 title="Uptime"

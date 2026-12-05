@@ -1,12 +1,13 @@
-"use client";
-
+import { pageMetadata } from "@/app/seo";
 import NoisyBackground from "../components/NoisyBackground";
 import Code from "../../../components/Code";
 import NavigationBar from "../components/NavigationBar";
 
+export const metadata = pageMetadata("/pool/modes/solo");
+
 export default function Solo() {
     return (
-        <div style={{flex: 1, display: "flex", flexDirection: "column"}}>
+        <main style={{flex: 1, display: "flex", flexDirection: "column"}}>
             <NavigationBar name="Minage en solo"/>
             <NoisyBackground style={{ flex: 1, minHeight: "600px" }} grainIntensity={45}>
                 <div style={{
@@ -46,6 +47,6 @@ export default function Solo() {
                     </div>
                 </div>
             </NoisyBackground>
-        </div>
+        </main>
     )
 }

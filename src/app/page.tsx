@@ -1,31 +1,92 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
+import HomeStats from "./components/HomeStats";
+import { DISCORD_INVITE_CODE } from "./constants/columns";
+import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
 
-const features = [
+export const metadata = pageMetadata("/");
+
+const tools = [
   {
-    title: "Minage utile",
-    text: "Nous encourageons les usages où le minage participe aussi au chauffage d’un logement, d’un atelier ou d’un local.",
+    label: "La pool",
+    href: "/pool",
+    icon: <Image src="/brand-icon.png" alt="" width={24} height={24} />,
   },
   {
-    title: "Réutilisation de chaleur",
-    text: "Au lieu de dissiper l’énergie dans le vide, nous cherchons à valoriser les calories produites par les machines.",
+    label: "Contenders",
+    href: "https://contenders.chauffagistes-btc.fr/",
+    icon: <Image src="/tools/contenders.png" alt="" width={24} height={24} />,
   },
   {
-    title: "Transmission",
-    text: "Nous partageons des retours d’expérience, des conseils techniques et une vision accessible du minage domestique ou intégré.",
+    label: "ChauffAssistant",
+    href: "https://chauffassistant.chauffagistes-btc.fr/",
+    icon: <Image src="/tools/chauffassistant-logo.webp" alt="ChauffAssistant" width={132} height={44} />,
+    logoIncludesLabel: true,
   },
   {
-    title: "Écosystème",
-    text: "Nous faisons vivre une communauté autour de partenaires, d’outils, d’infrastructures et d’initiatives alignées avec cette philosophie.",
+    label: "Wiki",
+    href: "https://learn.chauffagistes-btc.fr/",
+    icon: <Image src="/tools/wiki.png" alt="" width={24} height={24} />,
+  },
+];
+
+const socialLinks = [
+  {
+    label: "Discord",
+    href: `https://discord.gg/${DISCORD_INVITE_CODE}`,
+    icon: <Image src="/Discord-Symbol-White.svg" alt="" width={20} height={20} />,
+  },
+  {
+    label: "X",
+    href: "https://x.com/Chauff_pool",
+    icon: <Image src="/x.svg" alt="" width={20} height={20} />,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@chauffagistes",
+    icon: <Image src="/youtube-app-white-icon.svg" alt="" width={20} height={20} />,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Les-Chauffagistes",
+    icon: <Image src="/GitHub_Invertocat_Light.svg" alt="" width={20} height={20} />,
   },
 ];
 
 export default function HomePage() {
+  const homeUrl = new URL("/", siteUrl).href;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${homeUrl}#website`,
+        name: siteName,
+        url: homeUrl,
+        inLanguage: "fr",
+        publisher: { "@id": `${homeUrl}#organisation` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${homeUrl}#organisation`,
+        name: siteName,
+        url: homeUrl,
+        logo: new URL("/brand-icon.png", siteUrl).href,
+        sameAs: socialLinks.map(({ href }) => href),
+      },
+    ],
+  };
+
   return (
     <main className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <section className={styles.hero}>
         <div className={styles.container}>
           <div className={styles.heroInner}>
@@ -49,82 +110,43 @@ export default function HomePage() {
                 perte, mais comme une ressource.
               </p>
             </div>
-
-            <div className={styles.features}>
-              {features.map((item) => (
-                <div key={item.title} className={styles.featureCard}>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.closingText}>
-              <p>
-                Au-delà de la pool, Les Chauffagistes défendent une approche plus
-                intelligente de l’énergie : utiliser le minage comme une brique technique
-                capable de produire à la fois de la sécurité pour le réseau Bitcoin et de
-                la chaleur réellement exploitée.
-              </p>
-            </div>
           </div>
         </div>
       </section>
 
+      <HomeStats />
+
+      <section className={styles.linkSection} aria-labelledby="outils">
+        <h2 id="outils">Nos outils</h2>
         <div className={styles.toolsLinks}>
-          <a
-            href="https://heatboard.chauffagistes-btc.fr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://cdn.simpleicons.org/speedtest" alt="Dashboard" width="28" height="28" />
-            <span>Dashboard</span>
-          </a>
-
-          <a
-            href="https://shares-viewer.chauffagistes-btc.fr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://cdn.simpleicons.org/bitcoin" alt="Shares Viewer" width="28" height="28" />
-            <span>Shares Viewer</span>
-            <span className={styles.newBadgeInline}>NEW</span>
-          </a>
+          {tools.map(({ label, href, icon, logoIncludesLabel }) => {
+            const external = href.startsWith("https://");
+            return (
+              <Link
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {icon}
+                {logoIncludesLabel ? null : label}
+              </Link>
+            );
+          })}
         </div>
+      </section>
 
-        <div className={styles.communityLinks}>
-            <a href="https://discord.gg/5s9xfbZPBR" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/discord" alt="Discord" width="28" height="28" />
-                <span>Discord</span>
+      <section className={styles.linkSection} aria-labelledby="reseaux">
+        <h2 id="reseaux">Réseaux</h2>
+        <div className={styles.socialLinks}>
+          {socialLinks.map(({ label, href, icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              {icon}
+              {label}
             </a>
-
-            <a href="https://x.com/Chauff_pool" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/x" alt="X" width="28" height="28" />
-                <span>X</span>
-            </a>
-
-            <a href="https://learn.chauffagistes-btc.fr/" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/wikipedia" alt="Wiki" width="28" height="28" />
-                <span>Wiki</span>
-            </a>
-
-            <a href="https://www.youtube.com/@chauffagistes" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/youtube" alt="YouTube" width="28" height="28" />
-                <span>YouTube</span>
-            </a>
-
-            <a href="/pool">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/bitcoin" alt="Pool" width="28" height="28" />
-                <span>La pool</span>
-            </a>
+          ))}
         </div>
+      </section>
 
       <div className={poolStyles.pool}>
         <Partners embedded />
