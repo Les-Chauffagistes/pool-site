@@ -3,6 +3,8 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
+import HomeStats from "./components/HomeStats";
+import { DISCORD_INVITE_CODE } from "./constants/columns";
 import SantaHat from "./components/christmas/SantaHat";
 
 const tools = [
@@ -27,14 +29,14 @@ const tools = [
     href: "https://learn.chauffagistes-btc.fr/",
     icon: <Image src="/tools/wiki.png" alt="" width={24} height={24} />,
   },
-  {
-    label: "Discord",
-    href: "https://discord.gg/5s9xfbZPBR",
-    icon: <Image src="/Discord-Symbol-White.svg" alt="" width={24} height={24} />,
-  },
 ];
 
-const otherLinks = [
+const socialLinks = [
+  {
+    label: "Discord",
+    href: `https://discord.gg/${DISCORD_INVITE_CODE}`,
+    icon: <Image src="/Discord-Symbol-White.svg" alt="" width={20} height={20} />,
+  },
   {
     label: "X",
     href: "https://x.com/Chauff_pool",
@@ -46,9 +48,9 @@ const otherLinks = [
     icon: <Image src="/youtube-app-white-icon.svg" alt="" width={20} height={20} />,
   },
   {
-    label: "Shares Viewer",
-    href: "https://shares-viewer.chauffagistes-btc.fr/",
-    icon: <Image src="/tools/shares-viewer.webp" alt="" width={20} height={20} />,
+    label: "GitHub",
+    href: "https://github.com/Les-Chauffagistes",
+    icon: <Image src="/GitHub_Invertocat_Light.svg" alt="" width={20} height={20} />,
   },
 ];
 
@@ -82,6 +84,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <HomeStats />
+
       <section className={styles.linkSection} aria-labelledby="outils">
         <h2 id="outils">Nos outils</h2>
         <div className={styles.toolsLinks}>
@@ -102,10 +106,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.linkSection} aria-labelledby="autre">
-        <h2 id="autre">Autre</h2>
-        <div className={styles.otherLinks}>
-          {otherLinks.map(({ label, href, icon }) => (
+      <section className={styles.linkSection} aria-labelledby="reseaux">
+        <h2 id="reseaux">Réseaux</h2>
+        <div className={styles.socialLinks}>
+          {socialLinks.map(({ label, href, icon }) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer">
               {icon}
               {label}

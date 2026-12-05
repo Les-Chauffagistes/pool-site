@@ -84,7 +84,7 @@
 }
 
 .toolsLinks,
-.otherLinks {
+.socialLinks {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -93,7 +93,7 @@
 }
 
 .toolsLinks a,
-.otherLinks a {
+.socialLinks a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -112,12 +112,34 @@
 }
 
 .toolsLinks a:hover,
-.otherLinks a:hover {
+.socialLinks a:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
 .toolsLinks a:focus-visible,
-.otherLinks a:focus-visible {
+.socialLinks a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.homeStats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+  margin: 0;
+  padding: 0 20px 42px;
+  text-align: center;
+}
+
+.homeStats dt {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.homeStats dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
