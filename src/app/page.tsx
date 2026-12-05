@@ -19,7 +19,8 @@ const tools = [
   {
     label: "ChauffAssistant",
     href: "https://chauffassistant.chauffagistes-btc.fr/",
-    icon: <Image src="/tools/chauffassistant.png" alt="" width={24} height={24} />,
+    icon: <Image src="/tools/chauffassistant-logo.webp" alt="ChauffAssistant" width={132} height={44} />,
+    logoIncludesLabel: true,
   },
   {
     label: "Wiki",
@@ -84,7 +85,7 @@ export default function HomePage() {
       <section className={styles.linkSection} aria-labelledby="outils">
         <h2 id="outils">Nos outils</h2>
         <div className={styles.toolsLinks}>
-          {tools.map(({ label, href, icon }) => {
+          {tools.map(({ label, href, icon, logoIncludesLabel }) => {
             const external = href.startsWith("https://");
             return (
               <Link
@@ -94,7 +95,7 @@ export default function HomePage() {
                 rel={external ? "noopener noreferrer" : undefined}
               >
                 {icon}
-                {label}
+                {logoIncludesLabel ? null : label}
               </Link>
             );
           })}
