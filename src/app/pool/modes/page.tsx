@@ -21,7 +21,7 @@ export default function Page() {
         overflow: 'hidden',
     }
 
-    const h1Style: CSSProperties = {
+    const cardHeadingStyle: CSSProperties = {
         marginBottom: 20
     }
 
@@ -47,7 +47,7 @@ export default function Page() {
                     <Image src="/brand-icon.png" alt="icon" width={100} height={100}></Image>
                 </Link>
                 <div>
-                    <h1 className={styles.title}>Les Chauffagistes ont tout ce qu&apos;il vous faut</h1>
+                    <h1 className={styles.title}>Modes de minage Bitcoin</h1>
                     <p>Minez du Bitcoin seul, avec vos amis, ou avec la communauté</p>
                 </div>
             </div>
@@ -66,7 +66,7 @@ export default function Page() {
                     <NoisyBackground style={{ ...cardStyle, border: "solid 1px rgba(51, 52, 85, 1)" }} grainIntensity={45}>
                         <div style={{ display: "flex", flexDirection: "column", flex: 1, height: "100%" }}>
                             <User />
-                            <h1 style={h1Style}>Minage en solo</h1>
+                            <h2 style={cardHeadingStyle}>Minage en solo</h2>
                             <div className={styles.cardContent}>
                                 <div style={decriptionStyle}>
                                     <p>Pour miner seul, sans devoir maintenir un node. Si vous avez déjà votre propre node, ce mode ne vous apportera pas davantage.</p>
@@ -93,7 +93,7 @@ export default function Page() {
                     <NoisyBackground style={{ ...cardStyle, border: "solid 1px rgba(55, 81, 51, 1)" }} grainIntensity={45} blob1Color="rgba(57, 142, 80, 1)" blob2Color="rgba(62, 173, 153, 1)" blob3Color="rgba(48, 94, 32, 1)" backgroundColor="rgba(31, 42, 27, 1)">
                         <div style={{ display: "flex", flexDirection: "column", flex: 1, height: "100%" }}>
                             <Users />
-                            <h1 style={h1Style}>Minage collaboratif</h1>
+                            <h2 style={cardHeadingStyle}>Minage collaboratif</h2>
                             <div className={styles.cardContent}>
                                 <div style={decriptionStyle}>
                                     <p>Pour miner entre amis / communauté, sans exposer un node public et partager les gains selon vos règles.</p>
@@ -124,7 +124,7 @@ export default function Page() {
                     <NoisyBackground style={{ ...cardStyle, border: "solid 1px rgba(85, 64, 51, 1)" }} grainIntensity={45} blob1Color="rgba(213, 178, 61, 1)" blob2Color="rgba(207, 110, 61, 1)" blob3Color="rgba(189, 112, 18, 1)" backgroundColor="rgba(52, 37, 26, 1)">
                         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
                             <Globe />
-                            <h1 style={h1Style}>Minage en pool</h1>
+                            <h2 style={cardHeadingStyle}>Minage en pool</h2>
                             <div className={styles.cardContent}>
                                 <div style={decriptionStyle}>
                                     <p>Pour maximiser les chances de trouver un bloc en mutualisant la puissance.</p>

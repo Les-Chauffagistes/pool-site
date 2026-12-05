@@ -5,7 +5,10 @@ import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import HomeStats from "./components/HomeStats";
 import { DISCORD_INVITE_CODE } from "./constants/columns";
+import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
+
+export const metadata = pageMetadata("/");
 
 const tools = [
   {
@@ -55,8 +58,35 @@ const socialLinks = [
 ];
 
 export default function HomePage() {
+  const homeUrl = new URL("/", siteUrl).href;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${homeUrl}#website`,
+        name: siteName,
+        url: homeUrl,
+        inLanguage: "fr",
+        publisher: { "@id": `${homeUrl}#organisation` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${homeUrl}#organisation`,
+        name: siteName,
+        url: homeUrl,
+        logo: new URL("/brand-icon.png", siteUrl).href,
+        sameAs: socialLinks.map(({ href }) => href),
+      },
+    ],
+  };
+
   return (
     <main className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <section className={styles.hero}>
         <div className={styles.container}>
           <div className={styles.heroInner}>

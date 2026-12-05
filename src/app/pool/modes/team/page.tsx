@@ -1,12 +1,13 @@
-"use client";
-
+import { pageMetadata } from "@/app/seo";
 import NoisyBackground from "../components/NoisyBackground";
 import Code from "../../../components/Code";
 import NavigationBar from "../components/NavigationBar";
 
-export default function Solo() {
+export const metadata = pageMetadata("/pool/modes/team");
+
+export default function Team() {
     return (
-        <>
+        <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             <NavigationBar name="Minage collaboratif"/>
             <NoisyBackground style={{ flex: 1, minHeight: "600px" }} grainIntensity={45} blob1Color="rgba(57, 142, 80, 1)" blob2Color="rgba(62, 173, 153, 1)" blob3Color="rgba(48, 94, 32, 1)" backgroundColor="rgba(31, 42, 27, 1)">
                 <div style={{
@@ -47,6 +48,6 @@ export default function Solo() {
                     </div>
                 </div>
             </NoisyBackground>
-        </>
+        </main>
     )
 }

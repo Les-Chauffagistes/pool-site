@@ -1,18 +1,7 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/app/seo";
 
+export const metadata = pageMetadata("/pool/modes");
 
-export const metadata: Metadata = {
-  title: "Rejoindre Les Chauffagistes",
-  description: "Minez en France, Chauffez vous",
-};
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <>
-      {children}
-    </>
-  );
+export default function ModesLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
 }
