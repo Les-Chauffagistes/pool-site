@@ -1,25 +1,50 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Bitcoin, BookOpenText, Thermometer, Trophy } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import SantaHat from "./components/christmas/SantaHat";
 
-const features = [
+const tools = [
+  { label: "La pool", href: "/pool", icon: <Bitcoin size={24} aria-hidden="true" /> },
   {
-    title: "Minage utile",
-    text: "Nous encourageons les usages où le minage participe aussi au chauffage d’un logement, d’un atelier ou d’un local.",
+    label: "Contenders",
+    href: "https://contenders.chauffagistes-btc.fr/",
+    icon: <Trophy size={24} aria-hidden="true" />,
   },
   {
-    title: "Réutilisation de chaleur",
-    text: "Au lieu de dissiper l’énergie dans le vide, nous cherchons à valoriser les calories produites par les machines.",
+    label: "ChauffAssistant",
+    href: "https://chauffassistant.chauffagistes-btc.fr/",
+    icon: <Thermometer size={24} aria-hidden="true" />,
   },
   {
-    title: "Transmission",
-    text: "Nous partageons des retours d’expérience, des conseils techniques et une vision accessible du minage domestique ou intégré.",
+    label: "Wiki",
+    href: "https://learn.chauffagistes-btc.fr/",
+    icon: <BookOpenText size={24} aria-hidden="true" />,
   },
   {
-    title: "Écosystème",
-    text: "Nous faisons vivre une communauté autour de partenaires, d’outils, d’infrastructures et d’initiatives alignées avec cette philosophie.",
+    label: "Discord",
+    href: "https://discord.gg/5s9xfbZPBR",
+    icon: <Image src="/Discord-Symbol-White.svg" alt="" width={24} height={24} />,
+  },
+];
+
+const otherLinks = [
+  {
+    label: "X",
+    href: "https://x.com/Chauff_pool",
+    icon: <Image src="/x.svg" alt="" width={20} height={20} />,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@chauffagistes",
+    icon: <Image src="/youtube-app-white-icon.svg" alt="" width={20} height={20} />,
+  },
+  {
+    label: "Shares Viewer",
+    href: "https://shares-viewer.chauffagistes-btc.fr/",
+    icon: <Bitcoin size={20} aria-hidden="true" />,
   },
 ];
 
@@ -50,15 +75,6 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className={styles.features}>
-              {features.map((item) => (
-                <div key={item.title} className={styles.featureCard}>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-            </div>
-
             <div className={styles.closingText}>
               <p>
                 Au-delà de la pool, Les Chauffagistes défendent une approche plus
@@ -71,60 +87,37 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className={styles.linkSection} aria-labelledby="outils">
+        <h2 id="outils">Nos outils</h2>
         <div className={styles.toolsLinks}>
-          <a
-            href="https://heatboard.chauffagistes-btc.fr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://cdn.simpleicons.org/speedtest" alt="Dashboard" width="28" height="28" />
-            <span>Dashboard</span>
-          </a>
-
-          <a
-            href="https://shares-viewer.chauffagistes-btc.fr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://cdn.simpleicons.org/bitcoin" alt="Shares Viewer" width="28" height="28" />
-            <span>Shares Viewer</span>
-            <span className={styles.newBadgeInline}>NEW</span>
-          </a>
+          {tools.map(({ label, href, icon }) => {
+            const external = href.startsWith("https://");
+            return (
+              <Link
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {icon}
+                {label}
+              </Link>
+            );
+          })}
         </div>
+      </section>
 
-        <div className={styles.communityLinks}>
-            <a href="https://discord.gg/5s9xfbZPBR" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/discord" alt="Discord" width="28" height="28" />
-                <span>Discord</span>
+      <section className={styles.linkSection} aria-labelledby="autre">
+        <h2 id="autre">Autre</h2>
+        <div className={styles.otherLinks}>
+          {otherLinks.map(({ label, href, icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              {icon}
+              {label}
             </a>
-
-            <a href="https://x.com/Chauff_pool" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/x" alt="X" width="28" height="28" />
-                <span>X</span>
-            </a>
-
-            <a href="https://learn.chauffagistes-btc.fr/" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/wikipedia" alt="Wiki" width="28" height="28" />
-                <span>Wiki</span>
-            </a>
-
-            <a href="https://www.youtube.com/@chauffagistes" target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/youtube" alt="YouTube" width="28" height="28" />
-                <span>YouTube</span>
-            </a>
-
-            <a href="/pool">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://cdn.simpleicons.org/bitcoin" alt="Pool" width="28" height="28" />
-                <span>La pool</span>
-            </a>
+          ))}
         </div>
+      </section>
 
       <div className={poolStyles.pool}>
         <Partners embedded />
