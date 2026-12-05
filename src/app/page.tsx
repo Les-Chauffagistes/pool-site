@@ -1,27 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Bitcoin, BookOpenText, Thermometer, Trophy } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import SantaHat from "./components/christmas/SantaHat";
 
 const tools = [
-  { label: "La pool", href: "/pool", icon: <Bitcoin size={24} aria-hidden="true" /> },
+  {
+    label: "La pool",
+    href: "/pool",
+    icon: <Image src="/brand-icon.png" alt="" width={24} height={24} />,
+  },
   {
     label: "Contenders",
     href: "https://contenders.chauffagistes-btc.fr/",
-    icon: <Trophy size={24} aria-hidden="true" />,
+    icon: <Image src="/tools/contenders.png" alt="" width={24} height={24} />,
   },
   {
     label: "ChauffAssistant",
     href: "https://chauffassistant.chauffagistes-btc.fr/",
-    icon: <Thermometer size={24} aria-hidden="true" />,
+    icon: <Image src="/tools/chauffassistant.png" alt="" width={24} height={24} />,
   },
   {
     label: "Wiki",
     href: "https://learn.chauffagistes-btc.fr/",
-    icon: <BookOpenText size={24} aria-hidden="true" />,
+    icon: <Image src="/tools/wiki.png" alt="" width={24} height={24} />,
   },
   {
     label: "Discord",
@@ -44,7 +47,7 @@ const otherLinks = [
   {
     label: "Shares Viewer",
     href: "https://shares-viewer.chauffagistes-btc.fr/",
-    icon: <Bitcoin size={20} aria-hidden="true" />,
+    icon: <Image src="/tools/shares-viewer.webp" alt="" width={20} height={20} />,
   },
 ];
 
@@ -72,15 +75,6 @@ export default function HomePage() {
                 utile, concret et ancré dans le réel. Notre conviction est simple : la
                 chaleur produite par les mineurs ne doit pas être considérée comme une
                 perte, mais comme une ressource.
-              </p>
-            </div>
-
-            <div className={styles.closingText}>
-              <p>
-                Au-delà de la pool, Les Chauffagistes défendent une approche plus
-                intelligente de l’énergie : utiliser le minage comme une brique technique
-                capable de produire à la fois de la sécurité pour le réseau Bitcoin et de
-                la chaleur réellement exploitée.
               </p>
             </div>
           </div>
