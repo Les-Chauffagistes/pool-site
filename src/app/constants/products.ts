@@ -68,7 +68,7 @@ export const products: Record<ProductId, Product> = {
     name: "Hash Contenders",
     logo: { image: "/tools/contenders.png" },
     summary:
-      "Des duels de minage. Deux mineurs, ou deux équipes, s’affrontent bloc après bloc : la meilleure share de chaque round retire un point de vie à l’adversaire. Pariez des hashcoins, une monnaie fictive et gratuite, sur l’issue des batailles.",
+      "Des duels de minage. Deux mineurs, ou deux équipes, s’affrontent bloc après bloc : la meilleure share de chaque round retire un point de vie à l’adversaire. Les deux adversaires minent sur la pool des Chauffagistes. Pariez des hashcoins, une monnaie fictive et gratuite, sur l’issue des batailles.",
     audience: "Les mineurs qui aiment la compétition, et ceux qui viennent les regarder.",
     links: [{ label: "Voir les batailles", href: CONTENDERS_URL }],
   },
@@ -159,7 +159,7 @@ export const audiences: Audience[] = [
     icon: Swords,
     description: "Vous voulez mesurer vos machines à celles des autres.",
     examples: [
-      "Défier un autre mineur en duel de meilleure share, bloc après bloc",
+      "Défier un autre mineur de la pool en duel de meilleure share, bloc après bloc",
       "Suivre les batailles en direct",
       "Parier des hashcoins, une monnaie fictive et gratuite, sur leur issue",
     ],
