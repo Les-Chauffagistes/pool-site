@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Activity, CodeXml, Gauge, House, Store, Swords, Thermometer, Users } from "lucide-react";
+import { Activity, CodeXml, Gauge, House, Store, Swords, Users } from "lucide-react";
 import { HEATBOARD_URL } from "./columns";
 
 export type ProductId =
@@ -58,7 +58,7 @@ export const products: Record<ProductId, Product> = {
   },
   chauffassistant: {
     name: "ChauffAssistant",
-    logo: { icon: Thermometer },
+    logo: { image: "/tools/chauffassistant-icon.png" },
     summary:
       "Une application à installer chez vous. Elle mesure la température de chaque pièce et pilote vos mineurs compatibles (Bitaxe, gamme Avalon, Braiins OS) selon vos consignes et vos horaires.",
     audience: "Ceux qui veulent se chauffer avec leurs mineurs.",
