@@ -1,18 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Gauge } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import HomeStats from "./components/HomeStats";
 import Audiences from "./components/Audiences";
-import { DISCORD_INVITE_CODE } from "./constants/columns";
+import { DISCORD_INVITE_CODE, HEATBOARD_URL } from "./constants/columns";
 import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
 
 export const metadata = pageMetadata("/");
 
+// Accès rapide pour les habitués ; l'orientation des nouveaux visiteurs se fait dans « Pour qui ? ».
 const tools = [
+  {
+    label: "Heatboard",
+    href: `${HEATBOARD_URL}/`,
+    icon: <Gauge size={24} color="var(--accent)" aria-hidden="true" />,
+  },
   {
     label: "La pool",
     href: "/pool",
@@ -120,8 +126,8 @@ export default function HomePage() {
 
       <Audiences />
 
-      <section className={styles.linkSection} aria-labelledby="outils">
-        <h2 id="outils">Nos outils</h2>
+      <section className={styles.linkSection} aria-labelledby="acces-rapide">
+        <h2 id="acces-rapide">Accès rapide</h2>
         <div className={styles.toolsLinks}>
           {tools.map(({ label, href, icon, logoIncludesLabel }) => {
             const external = href.startsWith("https://");
