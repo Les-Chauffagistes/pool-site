@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Activity, CodeXml, Gauge, House, Store, Swords, Users } from "lucide-react";
+import { Activity, CodeXml, House, Store, Swords, Users } from "lucide-react";
 import { HEATBOARD_URL } from "./columns";
 
 export type ProductId =
@@ -42,7 +42,7 @@ export const products: Record<ProductId, Product> = {
   },
   heatboard: {
     name: "Heatboard",
-    logo: { icon: Gauge },
+    logo: { image: "/tools/heatboard-icon.png" },
     summary:
       "Le dashboard public de la pool. À partir d’une adresse Bitcoin, suivez chaque machine en direct : hashrate, shares, meilleure share et historique. La page se partage telle quelle avec tout un groupe.",
     audience: "Les mineurs de la pool, et les groupes qui suivent leur minage ensemble.",
