@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gauge } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
@@ -17,7 +17,7 @@ const tools = [
   {
     label: "Heatboard",
     href: `${HEATBOARD_URL}/`,
-    icon: <Gauge size={24} color="var(--accent)" aria-hidden="true" />,
+    icon: <Image src="/tools/heatboard-icon.png" alt="" width={24} height={24} />,
   },
   {
     label: "La pool",
