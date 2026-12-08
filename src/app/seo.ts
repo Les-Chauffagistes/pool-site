@@ -39,6 +39,11 @@ export const pages = {
     description:
       "Rejoignez la pool Bitcoin communautaire des Chauffagistes et découvrez comment la récompense d’un bloc est répartie entre les mineurs.",
   },
+  "/outils": {
+    title: "Nos outils de minage Bitcoin",
+    description:
+      "Pool, dashboard, chauffage par minage, duels de mineurs, boutique et API : tous les outils des Chauffagistes, à quoi ils servent et à qui ils s’adressent.",
+  },
 };
 
 export function pageMetadata(path: keyof typeof pages): Metadata {

@@ -1,0 +1,250 @@
+/* Styles partagés par la section « Pour qui ? » de l'accueil et la page /outils. */
+
+/* ---------------- VIGNETTE ---------------- */
+
+.logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.logoImage {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.logoImage img {
+  border-radius: 10px;
+}
+
+/* ---------------- CARTES ---------------- */
+
+.sectionHeader {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.sectionHeader p {
+  margin-top: 12px;
+}
+
+.grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid #323242;
+  background: var(--bg-blue);
+  text-align: left;
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Pousse les liens en bas de carte pour les aligner d'une carte à l'autre. */
+.cardFooter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.examples {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.examples li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.examples li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chipsLabel {
+  margin-right: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  transition: background 0.15s ease;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cta:hover {
+  text-decoration: underline;
+}
+
+.chip:focus-visible,
+.cta:focus-visible,
+.productLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------------- PAGE /outils ---------------- */
+
+.toolsPage {
+  flex: 1;
+  width: 100%;
+  padding: 110px 20px 72px;
+}
+
+.toolsHeader {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.toolsHeader h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.toolsHeader p {
+  margin-top: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.group {
+  max-width: var(--max-width);
+  margin: 0 auto 48px;
+}
+
+.group h2 {
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* La barre de navigation est fixe : l'ancre doit s'arrêter sous elle. */
+.product {
+  scroll-margin-top: 100px;
+}
+
+.product:target {
+  border-color: var(--accent);
+}
+
+.card .audience {
+  font-size: 0.9rem;
+}
+
+.audience strong {
+  color: var(--text-main);
+}
+
+.productLinks {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.productLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #000;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.productLink:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.secondary:hover {
+  background: var(--accent-soft);
+}
