@@ -2,6 +2,7 @@ import { pageMetadata } from "@/app/seo";
 import NoisyBackground from "../components/NoisyBackground";
 import Code from "../../../components/Code";
 import NavigationBar from "../components/NavigationBar";
+import NextStep from "../components/NextStep";
 
 export const metadata = pageMetadata("/pool/modes/team");
 
@@ -24,7 +25,7 @@ export default function Team() {
                         border: "solid 1px rgba(55, 81, 51, 1)",
                         backdropFilter: "blur(1px)",
                         backgroundColor: "rgba(55, 81, 51, 0.24)",
-                        width: "fit-content",
+                        width: "100%",
                     }}>
                         <h2>Configurer vos mineurs</h2>
                         <h4 style={{
@@ -45,6 +46,7 @@ export default function Team() {
                         <p>100% de la récompense tombera sur l&apos;adresse Bitcoin que vous utiliserez dans le champ User</p>
                         <p>Utilisez la même adresse Bitcoin sur tous les mineurs qui participent.</p>
                         <p>Utilisez différents workernames pour différencier les utilisateurs ou les machines</p>
+                        <NextStep mode="team" />
                     </div>
                 </div>
             </NoisyBackground>
