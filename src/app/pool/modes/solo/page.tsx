@@ -2,6 +2,7 @@ import { pageMetadata } from "@/app/seo";
 import NoisyBackground from "../components/NoisyBackground";
 import Code from "../../../components/Code";
 import NavigationBar from "../components/NavigationBar";
+import NextStep from "../components/NextStep";
 
 export const metadata = pageMetadata("/pool/modes/solo");
 
@@ -25,7 +26,7 @@ export default function Solo() {
                         border: "1px solid rgba(66, 54, 93, 1)",
                         backdropFilter: "blur(1px)",
                         backgroundColor: "rgba(30, 26, 39, 0.1)",
-                        width: "fit-content",
+                        width: "100%",
                     }}>
                         <h2>Configurer votre mineur</h2>
                         <h4 style={{
@@ -44,6 +45,7 @@ export default function Solo() {
                             <Code>X</Code>
                         </div>
                         <p>100% de la récompense tombera sur l&apos;adresse Bitcoin que vous utiliserez dans le champ User</p>
+                        <NextStep mode="solo" />
                     </div>
                 </div>
             </NoisyBackground>
