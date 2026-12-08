@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "../pool.module.css";
 import SantaHat from "../../components/christmas/SantaHat";
 
@@ -42,10 +43,8 @@ export default function Hero() {
               Commencer à miner
             </a>
 
-            <a
-              href="https://shares-viewer.chauffagistes-btc.fr/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/outils"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -61,20 +60,6 @@ export default function Hero() {
             >
               <span
                 style={{
-                  padding: "3px 8px",
-                  borderRadius: 999,
-                  background: "var(--accent)",
-                  color: "#000",
-                  fontSize: "0.7rem",
-                  fontWeight: 800,
-                  flexShrink: 0,
-                }}
-              >
-                NEW
-              </span>
-
-              <span
-                style={{
                   display: "flex",
                   flexDirection: "column",
                   lineHeight: 1.2,
@@ -86,7 +71,7 @@ export default function Hero() {
                     fontWeight: 700,
                   }}
                 >
-                  Shares Viewer
+                  Nos outils
                 </span>
 
                 <span
@@ -95,10 +80,10 @@ export default function Hero() {
                     color: "var(--text-muted)",
                   }}
                 >
-                  Quand le minage devient un jeu : Bitcoin Workers Life
+                  Dashboard, chauffage, duels de mineurs, API…
                 </span>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 

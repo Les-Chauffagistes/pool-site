@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import HomeStats from "./components/HomeStats";
+import Audiences from "./components/Audiences";
 import { DISCORD_INVITE_CODE } from "./constants/columns";
 import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
@@ -116,6 +118,8 @@ export default function HomePage() {
 
       <HomeStats />
 
+      <Audiences />
+
       <section className={styles.linkSection} aria-labelledby="outils">
         <h2 id="outils">Nos outils</h2>
         <div className={styles.toolsLinks}>
@@ -134,6 +138,10 @@ export default function HomePage() {
             );
           })}
         </div>
+        <Link href="/outils" className={styles.allTools}>
+          Tous nos outils et à quoi ils servent
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
       <section className={styles.linkSection} aria-labelledby="reseaux">
