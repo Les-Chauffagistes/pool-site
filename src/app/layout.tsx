@@ -13,8 +13,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   icons: {
-    icon: "/brand-icon.png",
-    shortcut: "/brand-icon.png",
+    icon: [
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-64.png", sizes: "64x64", type: "image/png" },
+      { url: "/brand-icon-dark.png", sizes: "1024x1024", type: "image/png" },
+    ],
+    shortcut: "/favicon-32.png",
 
     apple: [
       { url: "/apple-touch-icon.png" },

@@ -22,7 +22,7 @@ export default function ToolsPage() {
         <section key={group.title} className={styles.group}>
           <h2>{group.title}</h2>
 
-          <div className={styles.grid}>
+          <div className={`${styles.grid} ${styles.groupGrid}`}>
             {group.products.map((id) => {
               const product = products[id];
               return (

@@ -31,9 +31,9 @@ export const API_DOCS_URL = "https://api.chauffagistes-btc.fr/docs";
 export const products: Record<ProductId, Product> = {
   pool: {
     name: "La pool",
-    logo: { image: "/brand-icon.png" },
+    logo: { image: "/brand-icon-dark.png" },
     summary:
-      "Une pool de minage Bitcoin française, sans frais sur les blocs. Minez seul, en équipe vers une adresse commune, ou avec toute la communauté.",
+      "Une infrastructure de minage Bitcoin française, sans frais sur les blocs. Minez seul, en équipe vers une adresse commune, ou avec toute la communauté.",
     audience: "Tous les mineurs, seuls ou à plusieurs.",
     links: [
       { label: "Choisir un mode", href: "/pool/modes" },
@@ -42,7 +42,7 @@ export const products: Record<ProductId, Product> = {
   },
   heatboard: {
     name: "Heatboard",
-    logo: { image: "/tools/heatboard-icon.png" },
+    logo: { image: "/tools/heatboard-icon-dark.png" },
     summary:
       "Le dashboard public de la pool. À partir d’une adresse Bitcoin, suivez chaque machine en direct : hashrate, shares, meilleure share et historique. La page se partage telle quelle avec tout un groupe.",
     audience: "Les mineurs de la pool, et les groupes qui suivent leur minage ensemble.",
@@ -66,7 +66,7 @@ export const products: Record<ProductId, Product> = {
   },
   contenders: {
     name: "Hash Contenders",
-    logo: { image: "/tools/contenders.png" },
+    logo: { image: "/tools/contenders-icon-dark.png" },
     summary:
       "Des duels de minage. Deux mineurs, ou deux équipes, s’affrontent bloc après bloc : la meilleure share de chaque round retire un point de vie à l’adversaire. Les deux adversaires minent sur la pool des Chauffagistes. Pariez des hashcoins, une monnaie fictive et gratuite, sur l’issue des batailles.",
     audience: "Les mineurs qui aiment la compétition, et ceux qui viennent les regarder.",
@@ -108,11 +108,12 @@ export const products: Record<ProductId, Product> = {
   },
 };
 
+// Suit l’architecture de marque : la pool porte la marque mère, les applications
+// ont leur propre identité, les services restent sous la marque Chauffagistes.
 export const productGroups: { title: string; products: ProductId[] }[] = [
-  { title: "Miner", products: ["pool", "heatboard"] },
-  { title: "S’équiper et se chauffer", products: ["boutique", "chauffassistant"] },
-  { title: "Jouer", products: ["contenders"] },
-  { title: "Ressources", products: ["wiki", "api", "opensource", "status"] },
+  { title: "Les Chauffagistes", products: ["pool"] },
+  { title: "Applications", products: ["heatboard", "chauffassistant", "contenders"] },
+  { title: "Services", products: ["boutique", "wiki", "api", "opensource", "status"] },
 ];
 
 export type Audience = {

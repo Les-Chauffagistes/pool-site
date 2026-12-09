@@ -22,7 +22,7 @@ export default function Navbar() {
         <nav className={styles.nav}>
             <Link href="/" className={styles.home}>
                 <Image
-                    src="/brand-icon.png"
+                    src="/brand-icon-round.png"
                     width={28}
                     height={28}
                     alt="Chauffagistes"
