@@ -17,17 +17,17 @@ const tools = [
   {
     label: "Heatboard",
     href: `${HEATBOARD_URL}/`,
-    icon: <Image src="/tools/heatboard-icon.png" alt="" width={24} height={24} />,
+    icon: <Image src="/tools/heatboard-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "La pool",
     href: "/pool",
-    icon: <Image src="/brand-icon.png" alt="" width={24} height={24} />,
+    icon: <Image src="/brand-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "Contenders",
     href: "https://contenders.chauffagistes-btc.fr/",
-    icon: <Image src="/tools/contenders.png" alt="" width={24} height={24} />,
+    icon: <Image src="/tools/contenders-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "ChauffAssistant",
@@ -83,7 +83,7 @@ export default function HomePage() {
         "@id": `${homeUrl}#organisation`,
         name: siteName,
         url: homeUrl,
-        logo: new URL("/brand-icon.png", siteUrl).href,
+        logo: new URL("/brand-icon-dark.png", siteUrl).href,
         sameAs: socialLinks.map(({ href }) => href),
       },
     ],
@@ -100,7 +100,7 @@ export default function HomePage() {
           <div className={styles.heroInner}>
             <SantaHat>
               <Image
-                src="/brand-icon.png"
+                src="/brand-icon-dark.png"
                 width={180}
                 height={180}
                 alt="Chauffagistes"

@@ -97,7 +97,7 @@ export default function Hero() {
         >
           <SantaHat>
             <Image
-              src="/brand-icon.png"
+              src="/brand-icon-dark.png"
               width={300}
               height={300}
               alt="Chauffagistes"

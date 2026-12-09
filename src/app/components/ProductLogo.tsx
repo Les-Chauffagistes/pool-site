@@ -16,7 +16,7 @@ export default function ProductLogo({ logo }: Readonly<{ logo: Logo }>) {
   const size = logo.size ?? 48;
   return (
     <span className={`${styles.logo} ${styles.logoImage}`} aria-hidden="true">
-      <Image src={logo.image} alt="" width={size} height={size} />
+      <Image src={logo.image} alt="" width={size} height={size} quality={90} />
     </span>
   );
 }
