@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpenText, ChartLineIcon, Users } from "lucide-react";
+import { BookOpenText, ChartLineIcon, LayoutGrid, Users } from "lucide-react";
 import styles from "./footer.module.css";
 import { COMMUNITY_POOL_ADDRESS, HEATBOARD_URL } from "@/app/constants/columns";
 
@@ -12,7 +12,7 @@ export default function Footer() {
             <div className={styles.inner}>
                 <div className={styles.brand}>
                     <Link href="/pool">
-                        <Image src="/brand-icon.png" width={32} height={32} alt="Chauffagistes" style={{ borderRadius: "50%" }} />
+                        <Image src="/brand-icon-round.png" width={32} height={32} alt="Chauffagistes" />
                         <h3>Chauffagistes Pool</h3>
                     </Link>
                     <p>
@@ -57,6 +57,10 @@ export default function Footer() {
                     <Link href={`https://heatboard.chauffagistes-btc.fr/start/${COMMUNITY_POOL_ADDRESS}`} target="_blank">
                         <Users size={iconSize} />
                         <p>Pool Communautaire</p>
+                    </Link>
+                    <Link href="/outils">
+                        <LayoutGrid size={iconSize} />
+                        <p>Tous nos outils</p>
                     </Link>
                 </div>
             </div>
