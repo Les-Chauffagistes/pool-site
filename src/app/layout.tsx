@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteName, siteUrl } from "./seo";
+import "@chauffagistes/cmn/ui/navbar.css";
 import "./globals.css";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
