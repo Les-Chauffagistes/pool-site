@@ -7,6 +7,7 @@ export API_KEY=$(cat /run/secrets/pool_site_api_key)
 cat > public/config.js << CONF
 window.__CONFIG__ = {
   POOL_SERVICE_API_URL: "${POOL_SERVICE_API_URL:-}",
+  BASE_DOMAIN: "${BASE_DOMAIN:-chauffagistes-btc.fr}",
 };
 CONF
 

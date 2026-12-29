@@ -6,6 +6,7 @@ import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import HomeStats from "./components/HomeStats";
 import Audiences from "./components/Audiences";
+import { productUrl } from "@/lib/urls";
 import { DISCORD_INVITE_CODE, HEATBOARD_URL } from "./constants/columns";
 import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
@@ -26,18 +27,18 @@ const tools = [
   },
   {
     label: "Contenders",
-    href: "https://contenders.chauffagistes-btc.fr/",
+    href: productUrl("contenders"),
     icon: <Image src="/tools/contenders-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "ChauffAssistant",
-    href: "https://chauffassistant.chauffagistes-btc.fr/",
+    href: productUrl("chauffassistant"),
     icon: <Image src="/tools/chauffassistant-logo.webp" alt="ChauffAssistant" width={132} height={44} />,
     logoIncludesLabel: true,
   },
   {
     label: "Wiki",
-    href: "https://learn.chauffagistes-btc.fr/",
+    href: productUrl("learn"),
     icon: <Image src="/tools/wiki.png" alt="" width={24} height={24} />,
   },
 ];
@@ -66,7 +67,7 @@ const socialLinks = [
 ];
 
 export default function HomePage() {
-  const homeUrl = new URL("/", siteUrl).href;
+  const homeUrl = new URL("/", siteUrl()).href;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -83,7 +84,7 @@ export default function HomePage() {
         "@id": `${homeUrl}#organisation`,
         name: siteName,
         url: homeUrl,
-        logo: new URL("/brand-icon-dark.png", siteUrl).href,
+        logo: new URL("/brand-icon-dark.png", siteUrl()).href,
         sameAs: socialLinks.map(({ href }) => href),
       },
     ],

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { productUrl } from "@/lib/urls";
 
-export const siteUrl = "https://chauffagistes-btc.fr";
+export const siteUrl = () => productUrl(undefined, "");
 export const siteName = "Les Chauffagistes";
 
 export const pages = {

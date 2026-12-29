@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BookOpenText, ChartLineIcon, LayoutGrid, Users } from "lucide-react";
+import { productUrl } from "@/lib/urls";
 import styles from "./footer.module.css";
 import { COMMUNITY_POOL_ADDRESS, HEATBOARD_URL } from "@/app/constants/columns";
 
@@ -42,7 +43,7 @@ export default function Footer() {
                         <Image src="/GitHub_Invertocat_Light.svg" width={iconSize} height={iconSize} alt="GitHub" />
                         <p>GitHub</p>
                     </Link>
-                    <Link href="https://learn.chauffagistes-btc.fr" target="_blank">
+                    <Link href={productUrl("learn")} target="_blank">
                         <BookOpenText size={iconSize} />
                         <p>Wiki</p>
                     </Link>
@@ -54,7 +55,7 @@ export default function Footer() {
                         <ChartLineIcon size={iconSize} />
                         <p>Dashboard</p>
                     </Link>
-                    <Link href={`https://heatboard.chauffagistes-btc.fr/start/${COMMUNITY_POOL_ADDRESS}`} target="_blank">
+                    <Link href={`${HEATBOARD_URL}/start/${COMMUNITY_POOL_ADDRESS}`} target="_blank">
                         <Users size={iconSize} />
                         <p>Pool Communautaire</p>
                     </Link>

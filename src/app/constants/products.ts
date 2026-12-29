@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Activity, CodeXml, House, Store, Swords, Users } from "lucide-react";
+import { productUrl } from "@/lib/urls";
 import { HEATBOARD_URL } from "./columns";
 
 export type ProductId =
@@ -25,8 +26,8 @@ export type Product = {
   links: ProductLink[];
 };
 
-export const CONTENDERS_URL = "https://contenders.chauffagistes-btc.fr/";
-export const API_DOCS_URL = "https://api.chauffagistes-btc.fr/docs";
+export const CONTENDERS_URL = productUrl("contenders");
+export const API_DOCS_URL = productUrl("api", "/docs");
 
 export const products: Record<ProductId, Product> = {
   pool: {
@@ -54,7 +55,7 @@ export const products: Record<ProductId, Product> = {
     summary:
       "Des mineurs achetés en lot et revendus à l’unité. Indiquez votre intérêt pendant le sondage d’un lot, sans rien payer, pour être prioritaire à l’ouverture des précommandes.",
     audience: "Ceux qui veulent s’équiper en machines.",
-    links: [{ label: "Voir les lots", href: "https://miner-shop.chauffagistes-btc.fr/" }],
+    links: [{ label: "Voir les lots", href: productUrl("miner-shop") }],
   },
   chauffassistant: {
     name: "ChauffAssistant",
@@ -62,7 +63,7 @@ export const products: Record<ProductId, Product> = {
     summary:
       "Une application à installer chez vous. Elle mesure la température de chaque pièce et pilote vos mineurs compatibles (Bitaxe, gamme Avalon, Braiins OS) selon vos consignes et vos horaires.",
     audience: "Ceux qui veulent se chauffer avec leurs mineurs.",
-    links: [{ label: "Découvrir ChauffAssistant", href: "https://chauffassistant.chauffagistes-btc.fr/" }],
+    links: [{ label: "Découvrir ChauffAssistant", href: productUrl("chauffassistant") }],
   },
   contenders: {
     name: "Hash Contenders",
@@ -78,7 +79,7 @@ export const products: Record<ProductId, Product> = {
     summary:
       "Le fonctionnement de la pool, son infrastructure et un dictionnaire du minage expliqué simplement.",
     audience: "Les curieux et ceux qui débutent.",
-    links: [{ label: "Lire le wiki", href: "https://learn.chauffagistes-btc.fr/" }],
+    links: [{ label: "Lire le wiki", href: productUrl("learn") }],
   },
   api: {
     name: "API publique",
@@ -104,7 +105,7 @@ export const products: Record<ProductId, Product> = {
     logo: { icon: Activity },
     summary: "La disponibilité de la pool et de nos services, pour vérifier en un coup d’œil que tout fonctionne.",
     audience: "Tout le monde, quand quelque chose semble ne pas marcher.",
-    links: [{ label: "Voir l’état des services", href: "https://status.chauffagistes-btc.fr/" }],
+    links: [{ label: "Voir l’état des services", href: productUrl("status") }],
   },
 };
 
