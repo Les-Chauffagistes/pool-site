@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { productUrl } from "@/lib/urls";
 
-export const siteUrl = "https://chauffagistes-btc.fr";
+export const siteUrl = () => productUrl(undefined, "");
 export const siteName = "Les Chauffagistes";
 
 export const pages = {
@@ -38,6 +39,11 @@ export const pages = {
     title: "Rejoindre la pool Bitcoin communautaire",
     description:
       "Rejoignez la pool Bitcoin communautaire des Chauffagistes et découvrez comment la récompense d’un bloc est répartie entre les mineurs.",
+  },
+  "/outils": {
+    title: "Nos outils de minage Bitcoin",
+    description:
+      "Pool, dashboard, chauffage par minage, duels de mineurs, boutique et API : tous les outils des Chauffagistes, à quoi ils servent et à qui ils s’adressent.",
   },
 };
 

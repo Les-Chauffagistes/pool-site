@@ -1,35 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import styles from "./page.module.css";
 import poolStyles from "./pool/pool.module.css";
 import Partners from "./pool/components/Partners";
 import HomeStats from "./components/HomeStats";
-import { DISCORD_INVITE_CODE } from "./constants/columns";
+import Audiences from "./components/Audiences";
+import { productUrl } from "@/lib/urls";
+import { DISCORD_INVITE_CODE, HEATBOARD_URL } from "./constants/columns";
 import { pageMetadata, siteName, siteUrl } from "./seo";
 import SantaHat from "./components/christmas/SantaHat";
 
 export const metadata = pageMetadata("/");
 
+// Accès rapide pour les habitués ; l'orientation des nouveaux visiteurs se fait dans « Pour qui ? ».
 const tools = [
+  {
+    label: "Heatboard",
+    href: `${HEATBOARD_URL}/`,
+    icon: <Image src="/tools/heatboard-icon-dark.png" alt="" width={24} height={24} />,
+  },
   {
     label: "La pool",
     href: "/pool",
-    icon: <Image src="/brand-icon.png" alt="" width={24} height={24} />,
+    icon: <Image src="/brand-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "Contenders",
-    href: "https://contenders.chauffagistes-btc.fr/",
-    icon: <Image src="/tools/contenders.png" alt="" width={24} height={24} />,
+    href: productUrl("contenders"),
+    icon: <Image src="/tools/contenders-icon-dark.png" alt="" width={24} height={24} />,
   },
   {
     label: "ChauffAssistant",
-    href: "https://chauffassistant.chauffagistes-btc.fr/",
+    href: productUrl("chauffassistant"),
     icon: <Image src="/tools/chauffassistant-logo.webp" alt="ChauffAssistant" width={132} height={44} />,
     logoIncludesLabel: true,
   },
   {
     label: "Wiki",
-    href: "https://learn.chauffagistes-btc.fr/",
+    href: productUrl("learn"),
     icon: <Image src="/tools/wiki.png" alt="" width={24} height={24} />,
   },
 ];
@@ -58,7 +67,7 @@ const socialLinks = [
 ];
 
 export default function HomePage() {
-  const homeUrl = new URL("/", siteUrl).href;
+  const homeUrl = new URL("/", siteUrl()).href;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -75,7 +84,7 @@ export default function HomePage() {
         "@id": `${homeUrl}#organisation`,
         name: siteName,
         url: homeUrl,
-        logo: new URL("/brand-icon.png", siteUrl).href,
+        logo: new URL("/brand-icon-dark.png", siteUrl()).href,
         sameAs: socialLinks.map(({ href }) => href),
       },
     ],
@@ -92,7 +101,7 @@ export default function HomePage() {
           <div className={styles.heroInner}>
             <SantaHat>
               <Image
-                src="/brand-icon.png"
+                src="/brand-icon-dark.png"
                 width={180}
                 height={180}
                 alt="Chauffagistes"
@@ -116,8 +125,10 @@ export default function HomePage() {
 
       <HomeStats />
 
-      <section className={styles.linkSection} aria-labelledby="outils">
-        <h2 id="outils">Nos outils</h2>
+      <Audiences />
+
+      <section className={styles.linkSection} aria-labelledby="acces-rapide">
+        <h2 id="acces-rapide">Accès rapide</h2>
         <div className={styles.toolsLinks}>
           {tools.map(({ label, href, icon, logoIncludesLabel }) => {
             const external = href.startsWith("https://");
@@ -134,6 +145,10 @@ export default function HomePage() {
             );
           })}
         </div>
+        <Link href="/outils" className={styles.allTools}>
+          Tous nos outils et à quoi ils servent
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
       <section className={styles.linkSection} aria-labelledby="reseaux">

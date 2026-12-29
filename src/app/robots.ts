@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
+import { isProduction } from "@/lib/urls";
 import { siteUrl } from "./seo";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  await connection();
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      ...(isProduction() ? { allow: "/" } : { disallow: "/" }),
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }

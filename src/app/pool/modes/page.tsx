@@ -44,7 +44,7 @@ export default function Page() {
         <main style={{ flex: 1, display: "flex", flexDirection: "column" }} className={styles.modes}>
             <div style={{ display: "flex", alignItems: "center", gap: 20, padding: 20 }}>
                 <Link href="/">
-                    <Image src="/brand-icon.png" alt="icon" width={100} height={100}></Image>
+                    <Image src="/brand-icon-dark.png" alt="icon" width={100} height={100}></Image>
                 </Link>
                 <div>
                     <h1 className={styles.title}>Modes de minage Bitcoin</h1>

@@ -48,7 +48,8 @@ export default function MonthReward({ record, month, year, reward }: Readonly<{ 
             padding: 10,
             backgroundColor: "var(--bg-soft)",
             flexShrink: 0,
-            maxWidth: "90%"
+            maxWidth: "90%",
+            minWidth: 320,
         }}>
             <div style={{
                 display: "flex",

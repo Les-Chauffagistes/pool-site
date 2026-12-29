@@ -14,6 +14,10 @@
   --accent: #ff8a00;
   --accent-soft: rgba(255, 138, 0, 0.15);
 
+  /* Navbar partagée (@chauffagistes/cmn) : teinte propre à ce site. */
+  --cmn-nav-bg: rgba(14, 14, 17, 0.6);
+  --cmn-nav-border: rgba(255, 255, 255, 0.08);
+
   --radius: 16px;
   --max-width: 1100px;
 }
